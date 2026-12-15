@@ -1,4 +1,5 @@
 'use client';
+import { rememberCurrentPage } from '@/lib/return-to';
 import { use, useState, type ComponentProps } from 'react';
 import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
@@ -128,7 +129,7 @@ function UnlockFlow({ open, onOpenChange, country }: { open: boolean; onOpenChan
             <Button variant="outline" onClick={() => onOpenChange(false)}>{t.common.cancel}</Button>
             {me
               ? <Button className="bg-accent text-accent-foreground hover:bg-accent/90" onClick={() => { onOpenChange(false); pay.open({ productKey: 'country_access', targetId: country.id }); }}>{C.unlockContinue}</Button>
-              : <Button asChild className="bg-accent text-accent-foreground hover:bg-accent/90"><Link href="/login">{C.unlockLogin}</Link></Button>}
+              : <Button asChild className="bg-accent text-accent-foreground hover:bg-accent/90"><Link href="/login" onClick={rememberCurrentPage}>{C.unlockLogin}</Link></Button>}
           </DialogFooter>
         </DialogContent>
       </Dialog>

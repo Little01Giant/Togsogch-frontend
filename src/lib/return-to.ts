@@ -20,7 +20,16 @@ export function rememberCurrentPage() {
 /** `/login?next=…` хаягаас ирсэн буцах замыг хадгална. */
 export function rememberNextParam() {
   if (typeof window === 'undefined') return;
-  saveReturnTo(new URLSearchParams(window.location.search).get('next'));
+  const next = safePath(new URLSearchParams(window.location.search).get('next'));
+  if (next) return saveReturnTo(next);
+  // Тусгай холбоосгүйгээр /login руу орсон ч (ямар ч товч) өмнөх хуудас нь манай сайтынх бол түүн рүү буцна
+  try {
+    let stored: string | null = null;
+    try { stored = sessionStorage.getItem(KEY); } catch { /* ignore */ }
+    if (stored || !document.referrer) return;
+    const ref = new URL(document.referrer);
+    if (ref.origin === window.location.origin) saveReturnTo(ref.pathname + ref.search);
+  } catch { /* буруу referrer */ }
 }
 
 /** Хадгалсан замыг нэг удаа уншиж устгана. */
