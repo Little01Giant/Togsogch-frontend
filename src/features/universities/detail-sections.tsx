@@ -1,4 +1,5 @@
 'use client';
+import { rememberCurrentPage } from '@/lib/return-to';
 import { useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown, ExternalLink, Info, Lock } from 'lucide-react';
@@ -247,7 +248,7 @@ export function LockedPanel({ uni, access, loggedIn }: { uni: { id: string; name
           <BuyOption productKey="university_access" targetId={uni.id} title={uni.name} hint={S.uniHint} />
           <BuyOption productKey="country_access" targetId={uni.country.id} title={`${uni.country.nameMn} ${S.unlockCountrySuffix}`} flagCode={uni.country.code} priceMnt={uni.country.unlockPrice?.priceMnt} hint={uni.country.unlockPrice ? `${fmtNumber(uni.country.unlockPrice.schools)} ${S.countryHintUnits} × ${mnt(uni.country.unlockPrice.unitMnt)}` : uni.country.universityCount != null ? `${S.countryHintTotal} ${fmtNumber(uni.country.universityCount)} ${S.countryHintUnits}` : ''} />
         </div>
-      ) : <div className="mt-5"><Button asChild className="bg-accent text-accent-foreground hover:bg-accent/90"><Link href="/login">{S.loginToUnlock}</Link></Button></div>}
+      ) : <div className="mt-5"><Button asChild className="bg-accent text-accent-foreground hover:bg-accent/90"><Link href="/login" onClick={rememberCurrentPage}>{S.loginToUnlock}</Link></Button></div>}
     </Card>
   );
 }
