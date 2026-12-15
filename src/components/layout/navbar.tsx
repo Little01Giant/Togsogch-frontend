@@ -9,6 +9,7 @@ import { brand } from '@/theme/brand';
 import { LogoMark } from '@/components/brand/logo-mark';
 import { isAdmin, useLogout, useMe } from '@/lib/auth';
 import { cn } from '@/lib/utils';
+import { rememberCurrentPage } from '@/lib/return-to';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/data-display';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger, Sheet, SheetContent, SheetClose, SheetTitle, SheetTrigger } from '@/components/ui/overlays';
@@ -33,7 +34,7 @@ const triggerCls = 'group inline-flex h-10 items-center gap-1 rounded-md px-3.5 
 function UserMenu() {
   const { data: me } = useMe();
   const logout = useLogout();
-  if (!me) return <Button asChild size="sm"><Link href="/login">{t.nav.login}</Link></Button>;
+  if (!me) return <Button asChild size="sm"><Link href="/login" onClick={rememberCurrentPage}>{t.nav.login}</Link></Button>;
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -80,7 +81,7 @@ export function MobileNav() {
           {isAdmin(me) && <SheetClose asChild><Link href="/admin" className="flex items-center gap-2 rounded-md px-3 py-3 text-sm font-medium hover:bg-muted"><ShieldCheck className="size-4" aria-hidden />{t.nav.admin}</Link></SheetClose>}
         </nav>
         <div className="sticky bottom-0 -mx-6 -mb-6 mt-auto border-t bg-card p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-          {me ? <Button variant="outline" className="w-full" onClick={() => { setOpen(false); logout(); }}><LogOut />{t.nav.logout}</Button> : <SheetClose asChild><Button asChild className="w-full"><Link href="/login">{t.nav.login}</Link></Button></SheetClose>}
+          {me ? <Button variant="outline" className="w-full" onClick={() => { setOpen(false); logout(); }}><LogOut />{t.nav.logout}</Button> : <SheetClose asChild><Button asChild className="w-full"><Link href="/login" onClick={rememberCurrentPage}>{t.nav.login}</Link></Button></SheetClose>}
         </div>
       </SheetContent>
     </Sheet>

@@ -6,6 +6,7 @@ import { AlertCircle, ArrowLeft, Building2, CheckCircle2, ChevronRight, Clock, L
 import { api, ApiError } from '@/lib/api';
 import { fmtNumber, t } from '@/i18n';
 import { useMe } from '@/lib/auth';
+import { rememberCurrentPage } from '@/lib/return-to';
 import { cn } from '@/lib/utils';
 import { LogoMark } from '@/components/brand/logo-mark';
 import { Badge, Card } from '@/components/ui/data-display';
@@ -182,7 +183,7 @@ export function UnlockButton({ productKey, targetId, label, priceMnt }: { produc
     <>
       {me
         ? <Button className="bg-accent text-accent-foreground hover:bg-accent/90" onClick={() => open({ productKey, targetId })}><Lock />{label ?? PAY.unlock} · {mnt(p.priceMnt)}</Button>
-        : <Button asChild className="bg-accent text-accent-foreground hover:bg-accent/90"><Link href="/login">{t.s.auth.loginToPay} · {mnt(p.priceMnt)}</Link></Button>}
+        : <Button asChild className="bg-accent text-accent-foreground hover:bg-accent/90"><Link href="/login" onClick={rememberCurrentPage}>{t.s.auth.loginToPay} · {mnt(p.priceMnt)}</Link></Button>}
     </>
   );
 }

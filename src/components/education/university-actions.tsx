@@ -1,7 +1,9 @@
 'use client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Bookmark, BookmarkCheck, Scale } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { api } from '@/lib/api';
+import { rememberCurrentPage } from '@/lib/return-to';
 import { useMe } from '@/lib/auth';
 import { useCompare } from '@/lib/compare';
 import { COMPARE_MAX } from '@/lib/constants';
@@ -29,7 +31,13 @@ export function SaveButton({ id, withLabel }: { id: string; withLabel?: boolean 
   });
   const Icon = saved ? BookmarkCheck : Bookmark;
   const label = saved ? U.unsave : U.save;
-  const click = () => (me ? m.mutate() : notify({ color: 'orange', message: t.common.loginRequired }));
+  const router = useRouter();
+  const click = () => {
+    if (me) return m.mutate();
+    notify({ color: 'orange', message: t.common.loginRequired });
+    rememberCurrentPage();
+    router.push('/login');
+  };
   if (withLabel) return <Button variant={saved ? 'default' : 'outline'} loading={m.isPending} onClick={click} aria-pressed={saved}><Icon />{label}</Button>;
   return <Hint label={label}><Button variant={saved ? 'default' : 'outline'} size="icon" loading={m.isPending} onClick={click} aria-label={label} aria-pressed={saved}>{!m.isPending && <Icon />}</Button></Hint>;
 }

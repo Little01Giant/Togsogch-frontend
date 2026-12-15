@@ -3,6 +3,8 @@ const API = process.env.API_URL || 'http://localhost:4100';
 export default {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Зураг: утсанд 480px, компьютерт 720px (лого 144px) — манай CDN-ээс шаардлагатай хэмжээгээр нь бэлдэж, нэг жил кэшлэнэ
+  images: { remotePatterns: [{ protocol: 'https', hostname: 'pub-759be024af9c4f4ea184f2104de889eb.r2.dev' }], deviceSizes: [480, 720], imageSizes: [144], formats: ['image/webp'], minimumCacheTTL: 31536000 },
   async headers() {
     return [{ source: '/:path*', headers: [
       { key: 'X-Frame-Options', value: 'DENY' },
