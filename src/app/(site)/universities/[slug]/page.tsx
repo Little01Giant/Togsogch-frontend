@@ -12,6 +12,8 @@ import { Card } from '@/components/ui/data-display';
 import { Button } from '@/components/ui/button';
 import { Block, CollapsibleSource, ExpandableText, LockedPanel, PaidContent, RankingsBlock, TuitionEstimateBlock, latestRankings } from '@/features/universities/detail-sections';
 import type { UniDetail } from '@/types/university';
+import { RemoteImage } from '@/components/remote-image';
+import { COVER_SIZES } from '@/lib/images';
 
 const U = t.universities;
 const S = t.s.uni;
@@ -30,11 +32,11 @@ export default function UniversityDetail({ params }: { params: Promise<{ slug: s
         {u && (
           <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
             <Card className="overflow-hidden p-0">
-              {u.images?.[0] && <img src={u.images[0]} alt="" className="h-40 w-full object-cover sm:h-64" />}
+              {u.images?.[0] && <div className="relative h-40 w-full sm:h-64"><RemoteImage src={u.images[0]} fill priority sizes={COVER_SIZES} className="object-cover" /></div>}
               <div className="p-2.5 sm:p-6">
                 <div className="flex min-w-0 items-start gap-4">
                   <div className={`grid size-16 shrink-0 place-items-center overflow-hidden rounded-xl border sm:size-20 ${u.logoUrl ? 'bg-logo-surface' : 'bg-muted'}`}>
-                    {u.logoUrl ? <img src={u.logoUrl} alt="" width={80} height={80} className="size-full object-contain p-1.5" /> : <GraduationCap className="size-8 text-muted-foreground" aria-hidden />}
+                    {u.logoUrl ? <RemoteImage src={u.logoUrl} logo className="size-full object-contain p-1.5" /> : <GraduationCap className="size-8 text-muted-foreground" aria-hidden />}
                   </div>
                   <div className="min-w-0">
                     <h1 className="text-base font-semibold leading-snug [overflow-wrap:anywhere]">{u.name}</h1>{u.nameMn && <p className="text-sm text-muted-foreground">{u.nameMn}</p>}
@@ -53,7 +55,7 @@ export default function UniversityDetail({ params }: { params: Promise<{ slug: s
               </div>
             </Card>
 
-            {(u.images?.length ?? 0) > 1 && <Block title={S.gallery}><div className="flex flex-wrap gap-2">{u.images?.slice(1).map((src) => <img key={src} src={src} alt="" height={120} className="h-28 rounded-md object-cover" />)}</div></Block>}
+            {(u.images?.length ?? 0) > 1 && <Block title={S.gallery}><div className="flex flex-wrap gap-2">{u.images?.slice(1).map((src) => <div key={src} className="relative h-28 w-40 overflow-hidden rounded-md"><RemoteImage src={src} fill sizes={COVER_SIZES} className="object-cover" /></div>)}</div></Block>}
 
             <RankingsBlock ranks={ranks} />
 

@@ -178,5 +178,7 @@ export function Flag({ code, size = 20 }: { code?: string | null; size?: number 
   if (!code) return null;
   if (failed) return <span className="inline-block font-semibold text-muted-foreground" style={{ minWidth: size, fontSize: size * 0.6 }}>{code}</span>;
   
-  return <img src={`https://flagcdn.com/w80/${code.toLowerCase()}.png`} alt={code} width={size} height={Math.round(size * 0.75)} className="inline-block rounded-[2px] object-cover align-middle" loading="lazy" onError={() => setFailed(true)} />;
+  // Харагдах хэмжээндээ тохирсон жижиг файл (1x/2x): өмнө нь тугийн хэмжээнээс үл хамааран w80 татдаг байсан
+  const c = code.toLowerCase(); const [w1, w2] = size <= 20 ? [20, 40] : size <= 40 ? [40, 80] : [80, 160];
+  return <img src={`https://flagcdn.com/w${w1}/${c}.png`} srcSet={`https://flagcdn.com/w${w1}/${c}.png 1x, https://flagcdn.com/w${w2}/${c}.png 2x`} alt={code} width={size} height={Math.round(size * 0.75)} className="inline-block rounded-[2px] object-cover align-middle" loading="lazy" decoding="async" onError={() => setFailed(true)} />;
 }

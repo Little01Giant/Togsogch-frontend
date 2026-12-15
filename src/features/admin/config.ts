@@ -1,4 +1,5 @@
 import { t } from '@/i18n';
+import type { SidebarItem } from '@/components/layout/sidebar';
 
 export type FieldType = 'text' | 'textarea' | 'number' | 'select' | 'multiselect' | 'tags' | 'checkbox' | 'group' | 'json' | 'date' | 'ref';
 export interface Field {
@@ -148,11 +149,23 @@ export const RESOURCES: Record<string, ResourceConfig> = {
     fields: [{ name: 'name', label: 'Нэр', type: 'text', required: true }, { name: 'url', label: 'URL', type: 'text', required: true }, { name: 'type', label: 'Төрөл', type: 'select', options: SOURCE_TYPES }, { name: 'reliabilityStatus', label: 'Найдвартай байдал', type: 'select', options: RELIABILITY }, { name: 'notes', label: 'Тэмдэглэл', type: 'textarea' }] },
 };
 
-export const ADMIN_NAV = [
-  { href: '/admin', label: t.admin.overview }, { href: '/admin/countries', label: t.admin.countries }, { href: '/admin/universities', label: t.admin.universities },
-  { href: '/admin/programs', label: t.admin.programs }, { href: '/admin/careers', label: t.admin.careers }, { href: '/admin/career-categories', label: t.admin.categories }, { href: '/admin/master-fields', label: 'Магистрын чиглэлүүд' },
-  { href: '/admin/skills', label: t.admin.skills }, { href: '/admin/assessments', label: t.admin.assessments }, { href: '/admin/sources', label: t.admin.sources }, { href: '/admin/payments', label: t.pay.adminPayments }, { href: '/admin/payment-products', label: t.pay.adminProducts },
-  { href: '/admin/import', label: t.p4.importTitle }, { href: '/admin/data-quality', label: t.p4.dataQuality }, { href: '/admin/analytics', label: t.p4.analytics }, { href: '/admin/future', label: t.p4.futureAdmin + ' / ' + t.p4.rateAdmin }, { href: '/admin/users', label: t.admin.users }, { href: '/admin/audit', label: t.admin.audit },
+export const ADMIN_NAV: SidebarItem[] = [
+  { href: '/admin', label: t.admin.overview },
+  { href: '/admin/payments', label: t.pay.adminPayments },
+  { href: '/admin/users', label: t.admin.users, sepAfter: true },
+  { label: 'Сургууль, улс', children: [
+    { href: '/admin/countries', label: t.admin.countries }, { href: '/admin/universities', label: t.admin.universities },
+    { href: '/admin/programs', label: t.admin.programs }, { href: '/admin/master-fields', label: 'Магистрын чиглэлүүд' },
+  ] },
+  { label: 'Мэргэжил, тест', children: [
+    { href: '/admin/careers', label: t.admin.careers }, { href: '/admin/career-categories', label: t.admin.categories }, { href: '/admin/skills', label: t.admin.skills },
+    { href: '/admin/assessments', label: t.admin.assessments }, { href: '/admin/future', label: t.p4.futureAdmin + ' / ' + t.p4.rateAdmin },
+  ] },
+  { label: 'Өгөгдөл, тайлан', children: [
+    { href: '/admin/sources', label: t.admin.sources }, { href: '/admin/import', label: t.p4.importTitle }, { href: '/admin/data-quality', label: t.p4.dataQuality },
+    { href: '/admin/analytics', label: t.p4.analytics }, { href: '/admin/audit', label: t.admin.audit },
+  ] },
+  { href: '/admin/payment-products', label: t.pay.adminProducts },
 ];
 
 /* dotted-path helpers */
